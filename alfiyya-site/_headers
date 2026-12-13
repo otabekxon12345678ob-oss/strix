@@ -1,0 +1,10 @@
+/sw.js
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/aqil/*
+  Cache-Control: public, max-age=2592000
+/aqil34/*
+  Cache-Control: public, max-age=2592000
+/hamdun/*
+  Cache-Control: public, max-age=2592000
