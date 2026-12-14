@@ -1,8 +1,6 @@
 # Alfiyya (ألفية ابن مالك) — static web app
 
-Standalone copy of the Alfiyya reader, ready for Cloudflare Pages.
+Standalone copy of the Alfiyya reader for Cloudflare.
 
-Cloudflare Pages settings:
-- Framework preset: None
-- Build command: (empty)
-- Build output directory: `alfiyya-site`
+Cloudflare Workers (Import a repository): root directory `alfiyya-site`, build command empty, deploy command `npx wrangler deploy`.
+Cloudflare Pages (Connect to Git): framework None, build command empty, build output directory `alfiyya-site`.
