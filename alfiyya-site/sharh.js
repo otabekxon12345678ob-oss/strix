@@ -65,15 +65,17 @@ function showText(n, secIndex) {
 var currentChoice = 'aqil';
 /* Built-in scanned volumes: pages live in the app, cached on the device on first view. */
 var EMBED = {
-  v12: { base: 'aqil/', total: 609, ratio: '1300 / 1951' },
-  v34: { base: 'aqil34/', total: 608, ratio: '1300 / 1822' }
+  v12: { base: 'aqil/', total: 609, ratio: '1300 / 1952' },
+  v34: { base: 'aqil34/', total: 608, ratio: '1300 / 1824' }
 };
-var PAGE_CACHE = 'alfiyya-aqil-pages-v1';
+var PAGE_CACHE = 'alfiyya-aqil-pages-v2'; // v2: colour pages (v1 was greyscale)
+var PAGE_VER = '?v=2';
+if (window.caches) caches.delete('alfiyya-aqil-pages-v1').catch(function () {});
 var EMB = {
-  uz: { dlOne: 'Yuklab olish', missing: "3–4-jildlar (bu bayt sharhi) hali ilovaga joylanmagan.", saved: 'sahifa qurilmada saqlangan', all: 'Hammasini yuklab olish (~70 MB)', dl: 'Yuklanmoqda', done: 'Hammasi qurilmada, internetsiz ochiladi', clear: 'O‘chirish', offline: "Bu sahifa hali yuklanmagan. Internetga ulanib qayta oching.", builtIn: 'Ilovaga joylangan' },
-  en: { dlOne: 'Download', missing: 'Volumes 3–4 (this verse’s commentary) are not in the app yet.', saved: 'pages saved on this device', all: 'Download all (~70 MB)', dl: 'Downloading', done: 'All saved, works offline', clear: 'Remove', offline: 'This page is not downloaded yet. Connect to the internet and reopen.', builtIn: 'Built into the app' },
-  ru: { dlOne: 'Скачать', missing: 'Тома 3–4 (комментарий к этому бейту) пока не добавлены в приложение.', saved: 'стр. сохранено на устройстве', all: 'Скачать всё (~70 МБ)', dl: 'Загрузка', done: 'Всё сохранено, работает офлайн', clear: 'Удалить', offline: 'Эта страница ещё не загружена. Подключитесь к интернету.', builtIn: 'Встроено в приложение' },
-  ar: { dlOne: 'تحميل', missing: 'الجزآن الثالث والرابع (شرح هذا البيت) لم يُضافا إلى التطبيق بعد.', saved: 'صفحة محفوظة على الجهاز', all: 'تحميل الكل (~٧٠ م.ب)', dl: 'جارٍ التحميل', done: 'كل الصفحات محفوظة وتعمل دون إنترنت', clear: 'حذف', offline: 'هذه الصفحة لم تُحمَّل بعد، اتصل بالإنترنت وأعد الفتح.', builtIn: 'مدمج في التطبيق' }
+  uz: { dlOne: 'Yuklab olish', missing: "3–4-jildlar (bu bayt sharhi) hali ilovaga joylanmagan.", saved: 'sahifa qurilmada saqlangan', all: 'Hammasini yuklab olish (~75 MB)', dl: 'Yuklanmoqda', done: 'Hammasi qurilmada, internetsiz ochiladi', clear: 'O‘chirish', offline: "Bu sahifa hali yuklanmagan. Internetga ulanib qayta oching.", builtIn: 'Ilovaga joylangan' },
+  en: { dlOne: 'Download', missing: 'Volumes 3–4 (this verse’s commentary) are not in the app yet.', saved: 'pages saved on this device', all: 'Download all (~75 MB)', dl: 'Downloading', done: 'All saved, works offline', clear: 'Remove', offline: 'This page is not downloaded yet. Connect to the internet and reopen.', builtIn: 'Built into the app' },
+  ru: { dlOne: 'Скачать', missing: 'Тома 3–4 (комментарий к этому бейту) пока не добавлены в приложение.', saved: 'стр. сохранено на устройстве', all: 'Скачать всё (~75 МБ)', dl: 'Загрузка', done: 'Всё сохранено, работает офлайн', clear: 'Удалить', offline: 'Эта страница ещё не загружена. Подключитесь к интернету.', builtIn: 'Встроено в приложение' },
+  ar: { dlOne: 'تحميل', missing: 'الجزآن الثالث والرابع (شرح هذا البيت) لم يُضافا إلى التطبيق بعد.', saved: 'صفحة محفوظة على الجهاز', all: 'تحميل الكل (~٧٥ م.ب)', dl: 'جارٍ التحميل', done: 'كل الصفحات محفوظة وتعمل دون إنترنت', clear: 'حذف', offline: 'هذه الصفحة لم تُحمَّل بعد، اتصل بالإنترنت وأعد الفتح.', builtIn: 'مدمج في التطبيق' }
 };
 function E() { return EMB[lang()] || EMB.uz; }
 function pageCache() { return (window.caches && window.isSecureContext !== false) ? caches.open(PAGE_CACHE) : Promise.reject(new Error('no cache')); }
@@ -94,11 +96,11 @@ function cachedGet(url) {
 }
 var IDX = {};
 function loadIndex(vol) {
-  if (!IDX[vol]) IDX[vol] = cachedGet(EMBED[vol].base + 'index.json').then(function (r) { return r.json(); })
+  if (!IDX[vol]) IDX[vol] = cachedGet(EMBED[vol].base + 'index.json' + PAGE_VER).then(function (r) { return r.json(); })
     .catch(function (e) { delete IDX[vol]; throw e; });
   return IDX[vol];
 }
-function bundleUrl(vol, b) { return EMBED[vol].base + 'b' + String(b).padStart(2, '0') + '.pdf'; }
+function bundleUrl(vol, b) { return EMBED[vol].base + 'b' + String(b).padStart(2, '0') + '.pdf' + PAGE_VER; }
 var bundles = new Map();
 function fetchBundle(vol, b) {
   var key = vol + ':' + b;

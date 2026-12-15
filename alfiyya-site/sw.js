@@ -1,5 +1,5 @@
-const CACHE = 'alfiyya-web-v1';
-const KEEP = ['alfiyya-aqil-pages-v1']; // built-in sharh pages, cached by sharh.js
+const CACHE = 'alfiyya-web-v2';
+const KEEP = ['alfiyya-aqil-pages-v2']; // built-in sharh pages, cached by sharh.js
 const FILES = [
   './', './index.html', './style.css', './app.js', './extras.js', './data.js', './i18n.js',
   './sharh-map.js', './sharh-map-h.js', './sharh.js', './sharh-aqil.json', './manifest.json', './icon.svg', './icon-180.png',
