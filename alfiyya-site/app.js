@@ -129,11 +129,12 @@ window.latinDigits = function (v) {
 
   /* ---------- rendering ---------- */
   function render() {
+    reader.textContent = ''; /* drop the static copy that index.html ships for search engines */
     var frag = document.createDocumentFragment();
     DATA.forEach(function (b) {
       if (b.h) {
         var head = el('div', 'section-head');
-        head.appendChild(el('span', 'section-title', b.h));
+        head.appendChild(el('h2', 'section-title', b.h));
         frag.appendChild(head);
       }
       if (b.n === 1) {
@@ -160,6 +161,7 @@ window.latinDigits = function (v) {
 
   function buildBayt(b) {
     var card = el('article', 'bayt');
+    card.id = 'b' + b.n;
     card.dataset.n = b.n;
     card.setAttribute('tabindex', '0');
     card.setAttribute('role', 'button');
@@ -302,19 +304,22 @@ window.latinDigits = function (v) {
     if (!current) return;
     var b = DATA[current - 1];
     var text = b.a + '\n' + b.b + '\n— ' + t('shareSuffix') + ' ' + digits(current);
+    var link = baytUrl(current);
     closeSheets();
     /* Inside the embedded viewer the system share sheet may be blocked; then our own list opens. */
     var allowed = !(document.featurePolicy && document.featurePolicy.allowsFeature && !document.featurePolicy.allowsFeature('web-share'));
     if (navigator.share && allowed) {
-      navigator.share({ title: 'ألفية ابن مالك', text: text + '\n' + APP_URL }).catch(function (e) {
-        if (!e || e.name !== 'AbortError') openShareSheet(text);
+      navigator.share({ title: 'ألفية ابن مالك', text: text + '\n' + link }).catch(function (e) {
+        if (!e || e.name !== 'AbortError') openShareSheet(text, link);
       });
     } else {
-      openShareSheet(text);
+      openShareSheet(text, link);
     }
   });
 
   var APP_URL = (location.protocol.indexOf('http') === 0 && location.hostname.indexOf('claude') < 0) ? location.origin + '/' : 'https://claude.ai/artifact/TyixQ97m5Gub9QJikPKF3X';
+  /* Each bayt has its own link: #b523 opens the reader at bayt 523. */
+  function baytUrl(n) { return APP_URL + '#b' + n; }
   var SHARE_UI = {
     uz: { title: 'Ulashish', copy: 'Nusxa olish', mail: 'Email', sms: 'SMS', more: 'Boshqa ilovalar', moreHint: 'Nusxalandi. Istalgan ilovani ochib, joylashtiring (Paste).' },
     en: { title: 'Share', copy: 'Copy', mail: 'Email', sms: 'Messages', more: 'Other apps', moreHint: 'Copied. Open any app and paste.' },
@@ -322,9 +327,10 @@ window.latinDigits = function (v) {
     ar: { title: 'مشاركة', copy: 'نسخ', mail: 'البريد', sms: 'الرسائل', more: 'تطبيقات أخرى', moreHint: 'تم النسخ. افتح أي تطبيق والصق النص.' }
   };
   var shareSheet = null;
-  function openShareSheet(text) {
+  function openShareSheet(text, link) {
     var L = SHARE_UI[(window.__lang && window.__lang()) || 'uz'] || SHARE_UI.uz;
-    var full = text + '\n' + APP_URL, enc = encodeURIComponent(full);
+    link = link || APP_URL;
+    var full = text + '\n' + link, enc = encodeURIComponent(full);
     if (!shareSheet) {
       shareSheet = document.createElement('section');
       shareSheet.className = 'sheet'; shareSheet.id = 'share-sheet';
@@ -332,11 +338,11 @@ window.latinDigits = function (v) {
       document.body.appendChild(shareSheet);
     }
     var apps = [
-      ['Telegram', 'https://t.me/share/url?url=' + encodeURIComponent(APP_URL) + '&text=' + encodeURIComponent(text)],
+      ['Telegram', 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(text)],
       ['WhatsApp', 'https://wa.me/?text=' + enc],
       [L.sms, 'sms:?&body=' + enc],
       [L.mail, 'mailto:?subject=' + encodeURIComponent('ألفية ابن مالك') + '&body=' + enc],
-      ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(APP_URL)],
+      ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(link)],
       ['X', 'https://x.com/intent/post?text=' + enc]
     ];
     shareSheet.innerHTML = '<div class="sheet-handle"></div><h2 class="sheet-title"></h2><div class="share-grid"></div>';
@@ -446,7 +452,20 @@ window.latinDigits = function (v) {
     if (!(n >= 1 && n <= DATA.length)) { toast(t('jumpRange') + ' ' + DATA.length); return; }
     closeSheets();
     goTo(n, true);
+    setHash(n);
   }
+  function setHash(n) {
+    try { history.replaceState(null, '', '#b' + n); } catch (e) { /* ignore */ }
+  }
+  function hashBayt() {
+    var m = /^#b(\d+)$/.exec(location.hash || '');
+    var n = m ? parseInt(m[1], 10) : 0;
+    return n >= 1 && n <= DATA.length ? n : 0;
+  }
+  window.addEventListener('hashchange', function () {
+    var n = hashBayt();
+    if (n) { closeSheets(); goTo(n, true); }
+  });
   document.getElementById('jump-go').addEventListener('click', doJump);
   document.getElementById('jump-input').addEventListener('keydown', function (e) {
     if (e.key === 'Enter') doJump();
@@ -466,8 +485,14 @@ window.latinDigits = function (v) {
   applyTheme();
   render();
   applyLang();
+  window.__hashBayt = hashBayt();
+  if (window.__hashBayt) {
+    var hb = window.__hashBayt;
+    [0, 300, 900].forEach(function (d) { setTimeout(function () { goTo(hb, d === 900); }, d); });
+  }
 
-  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  /* Not inside an embedding viewer: there the worker is refused and only adds a console error. */
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0 && window.self === window.top) {
     navigator.serviceWorker.register('sw.js').catch(function () { /* optional */ });
   }
 })();

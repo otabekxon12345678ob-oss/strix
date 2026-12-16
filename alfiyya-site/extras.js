@@ -124,7 +124,7 @@
     scrollT = setTimeout(function () { if (!ready) return; var n = curCard(); if (n) markRead(n); }, 250);
   }, { passive: true, capture: true });
   var resumeAt = st.last;
-  if (resumeAt > 3) { bCont.hidden = false; }
+  if (resumeAt > 3 && !window.__hashBayt) { bCont.hidden = false; } /* a #bN link already says where to read */
   function goTo(n) {
     var c = card(n); if (!c) return;
     placeAt(n);

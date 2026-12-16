@@ -1,8 +1,8 @@
-const CACHE = 'alfiyya-web-v6';
+const CACHE = 'alfiyya-web-v7';
 const KEEP = ['alfiyya-aqil-pages-v2']; // built-in sharh pages, cached by sharh.js
 const FILES = [
   './', './style.css', './app.js', './extras.js', './data.js', './i18n.js',
-  './sharh-map.js', './sharh-map-h.js', './sharh.js', './sharh-aqil.json', './manifest.json', './icon.svg', './icon-180.png',
+  './sharh-map.js', './sharh-map-h.js', './sharh.js', './sharh-aqil.json', './manifest.json', './icon.svg', './icon-180.png', './apple-touch-icon.png', './fonts/amiri.css', './fonts/J7aRnpd8CGxBHpUrtLMA7w.woff2', './fonts/J7acnpd8CGxBHp2VkaY6zp5yGw.woff2',
   './vendor/pdf.min.mjs', './vendor/pdf.worker.min.mjs'
 ];
 // Cloudflare redirects /index.html to /. A redirected response must never be handed to a page

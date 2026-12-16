@@ -646,3 +646,7 @@ h1, h2, .section-title { text-wrap: balance; }
 .basmala { margin: 0 0 6px; font-size: calc(var(--font-size) * 1.25); line-height: 1.8; color: var(--accent); font-weight: 700; }
 .opening-line { margin: 0; font-size: calc(var(--font-size) * .78); line-height: 1.9; color: var(--ink); text-wrap: balance; }
 @media (max-width: 600px) { .basmala { font-size: calc(var(--font-size) * 1.1); } .opening-line { font-size: calc(var(--font-size) * .72); } }
+
+/* section titles are real h2 headings (document outline) */
+h2.section-title { margin: 0; }
+.noscript-note { max-width: 980px; margin: 12px auto 0; padding: 10px 16px; text-align: center; font-family: system-ui, sans-serif; font-size: 14px; color: var(--ink-soft); }
