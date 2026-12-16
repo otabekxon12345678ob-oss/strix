@@ -63,12 +63,26 @@
   var jb = $('#jumpbar');
   function mk(id, cls) { var b = document.createElement('button'); b.id = id; b.className = 'jump-btn ' + (cls || ''); return b; }
   var bIndex = mk('btn-index'), bSearch = mk('btn-search'), bCont = mk('btn-cont', 'cont');
-  jb.insertBefore(bIndex, jb.firstChild); jb.appendChild(bSearch); jb.appendChild(bCont);
+  bIndex.innerHTML = '<svg class="jb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".6"/><circle cx="4" cy="12" r=".6"/><circle cx="4" cy="18" r=".6"/></svg><span></span>';
+  bSearch.innerHTML = '<svg class="jb-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span></span>';
+  bCont.innerHTML = '<svg class="jb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg><span></span>';
+  // One floating dock (contents · jump · search); "continue" sits above it as its own chip.
+  var dock = document.createElement('div'); dock.className = 'dock';
+  dock.appendChild(bIndex); dock.appendChild($('#btn-jump')); dock.appendChild(bSearch);
+  jb.appendChild(bCont); jb.appendChild(dock);
   bCont.hidden = true;
+  // Tuck the dock away while reading downwards; bring it back on any scroll up.
+  var lastY = 0;
+  document.addEventListener('scroll', function (e) {
+    var t = e.target === document ? (document.scrollingElement || document.documentElement) : e.target;
+    if (!t || (t !== document.scrollingElement && t !== document.documentElement && t.id !== 'reader')) return;
+    var y = t.scrollTop, d = y - lastY; lastY = y;
+    if (y < 80 || d < -6) jb.classList.remove('tuck'); else if (d > 6) jb.classList.add('tuck');
+  }, { passive: true, capture: true });
 
   function labels() {
-    bIndex.textContent = s('index'); bSearch.textContent = s('search');
-    bCont.textContent = s('cont') + ' · ' + digits(resumeAt);
+    bIndex.lastChild.textContent = s('index'); bSearch.lastChild.textContent = s('search');
+    bCont.lastChild.textContent = s('cont') + ' · ' + digits(resumeAt);
     var r = document.getElementById('memo-row'); if (r) fillMemoRow(r);
     var a = document.getElementById('act-listen'); if (a) a.lastChild.textContent = s('listen');
   }

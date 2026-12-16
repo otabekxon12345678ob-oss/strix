@@ -1,4 +1,4 @@
-const CACHE = 'alfiyya-web-v3';
+const CACHE = 'alfiyya-web-v4';
 const KEEP = ['alfiyya-aqil-pages-v2']; // built-in sharh pages, cached by sharh.js
 const FILES = [
   './', './style.css', './app.js', './extras.js', './data.js', './i18n.js',

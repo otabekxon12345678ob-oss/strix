@@ -12,32 +12,35 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>ألفية ابن مالك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar" id="topbar">
   <button class="icon-btn" id="btn-settings" data-i18n-aria="settings" aria-label="الإعدادات">
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
   </button>
   <div class="title-block">
-    <div class="title">ألفية ابن مالك</div>
+    <h1 class="title">ألفية ابن مالك</h1>
     <div class="subtitle" id="progress-label">١٠٠٢ بيت</div>
   </div>
   <button class="icon-btn" id="btn-theme" data-i18n-aria="themeBtn" aria-label="الوضع الليلي والنهاري">
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" id="theme-icon"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" id="theme-icon" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
   </button>
 </header>
 
-<main id="reader" class="reader" dir="rtl" aria-live="polite"></main>
+<main id="reader" class="reader" dir="rtl"></main>
 
 <nav class="jumpbar" id="jumpbar" aria-label="navigation">
-  <button id="btn-jump" class="jump-btn" data-i18n="jump">انتقال إلى بيت</button>
+  <button id="btn-jump" class="jump-btn"><svg class="jb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></svg><span data-i18n="jump">انتقال إلى بيت</span></button>
 </nav>
 
 <!-- Menu opened by tapping a bayt -->
 <div class="scrim" id="scrim" hidden></div>
-<section class="sheet" id="bayt-sheet" hidden role="dialog" aria-modal="true">
-  <div class="sheet-handle"></div>
+<section class="sheet" id="bayt-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-num">
+  <div class="sheet-handle" aria-hidden="true"></div>
   <div class="sheet-head">
     <div class="sheet-num" id="sheet-num"></div>
     <div class="sheet-preview" id="sheet-preview" dir="rtl"></div>
@@ -51,20 +54,20 @@
   </div>
   <div class="actions">
     <button class="action" id="act-note">
-      <span class="action-ic">✎</span><span data-i18n="note">ملاحظة</span>
+      <span class="action-ic" aria-hidden="true">✎</span><span data-i18n="note">ملاحظة</span>
     </button>
     <button class="action" id="act-sharh">
-      <span class="action-ic">﴾</span><span data-i18n="sharh">الشرح</span>
+      <span class="action-ic" aria-hidden="true">﴾</span><span data-i18n="sharh">الشرح</span>
     </button>
     <button class="action" id="act-copy">
-      <span class="action-ic">⧉</span><span data-i18n="copy">نسخ</span>
+      <span class="action-ic" aria-hidden="true">⧉</span><span data-i18n="copy">نسخ</span>
     </button>
     <button class="action" id="act-share">
-      <span class="action-ic">↗</span><span data-i18n="share">مشاركة</span>
+      <span class="action-ic" aria-hidden="true">↗</span><span data-i18n="share">مشاركة</span>
     </button>
   </div>
   <div class="note-view" id="note-view" hidden>
-    <textarea id="note-text" rows="4" data-i18n-ph="notePh" placeholder="اكتب ملاحظتك هنا…"></textarea>
+    <textarea id="note-text" name="note" rows="4" data-i18n-ph="notePh" placeholder="اكتب ملاحظتك هنا…"></textarea>
     <div class="note-buttons">
       <button class="btn ghost" id="note-cancel" data-i18n="cancel">إلغاء</button>
       <button class="btn" id="note-save" data-i18n="save">حفظ</button>
@@ -76,9 +79,9 @@
 </section>
 
 <!-- Settings -->
-<section class="sheet" id="settings-sheet" hidden role="dialog" aria-modal="true">
-  <div class="sheet-handle"></div>
-  <h2 class="sheet-title" data-i18n="settings">الإعدادات</h2>
+<section class="sheet" id="settings-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title">
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <h2 class="sheet-title" id="settings-title" data-i18n="settings">الإعدادات</h2>
   <div class="setting">
     <span data-i18n="language">اللغة</span>
     <div class="seg" id="seg-lang">
@@ -112,16 +115,16 @@
 </section>
 
 <!-- Jump -->
-<section class="sheet" id="jump-sheet" hidden role="dialog" aria-modal="true">
-  <div class="sheet-handle"></div>
-  <h2 class="sheet-title" data-i18n="jumpTitle">انتقال إلى بيت</h2>
+<section class="sheet" id="jump-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="jump-title">
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <h2 class="sheet-title" id="jump-title" data-i18n="jumpTitle">انتقال إلى بيت</h2>
   <div class="jump-row">
-    <input type="text" id="jump-input" inputmode="numeric" autocomplete="off" data-i18n-ph="jumpPh" placeholder="رقم البيت (1–1002)">
+    <input type="text" id="jump-input" name="bayt" inputmode="numeric" autocomplete="off" data-i18n-ph="jumpPh" placeholder="رقم البيت (1–1002)">
     <button class="btn" id="jump-go" data-i18n="go">اذهب</button>
   </div>
 </section>
 
-<div class="toast" id="toast" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="data.js"></script>
 <script src="sharh-map.js"></script>
