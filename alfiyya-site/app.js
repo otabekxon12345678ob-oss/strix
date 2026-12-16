@@ -138,6 +138,11 @@ window.latinDigits = function (v) {
       }
       if (b.n === 1) {
         frag.appendChild(el('p', 'first-note', t('firstNote')));
+        // As in the printed matn: the basmala, then the opening sentence before bayt 1.
+        var opening = el('div', 'opening');
+        opening.appendChild(el('p', 'basmala', 'بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ'));
+        opening.appendChild(el('p', 'opening-line', 'قَالَ الشَّيْخُ الْإِمَامُ الْعَلَّامَةُ جَمَالُ الدِّينِ أَبُو عَبْدِ اللهِ مُحَمَّدُ بْنُ عَبْدِ اللهِ بْنِ مَالِكٍ الطَّائِيُّ الْجَيَّانِيُّ الْأَنْدَلُسِيُّ رَحِمَهُ اللهُ تَعَالَى:'));
+        frag.appendChild(opening);
       }
       frag.appendChild(buildBayt(b));
     });

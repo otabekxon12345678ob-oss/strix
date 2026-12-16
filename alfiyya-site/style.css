@@ -640,3 +640,9 @@ h1, h2, .section-title { text-wrap: balance; }
 .toast { max-width: calc(100vw - 32px); white-space: normal; text-align: center; }
 @media (max-width: 600px) { .num::before, .num::after { inset: 5px; } }
 @media (max-width: 600px) { .hemistichs { font-size: calc(var(--font-size) * .88); line-height: 1.95; } .section-title { font-size: 22px; padding: 4px 28px; } }
+
+/* opening: basmala + the sentence before bayt 1 */
+.opening { text-align: center; margin: 8px auto 22px; max-width: 720px; font-family: var(--verse); }
+.basmala { margin: 0 0 6px; font-size: calc(var(--font-size) * 1.25); line-height: 1.8; color: var(--accent); font-weight: 700; }
+.opening-line { margin: 0; font-size: calc(var(--font-size) * .78); line-height: 1.9; color: var(--ink); text-wrap: balance; }
+@media (max-width: 600px) { .basmala { font-size: calc(var(--font-size) * 1.1); } .opening-line { font-size: calc(var(--font-size) * .72); } }
